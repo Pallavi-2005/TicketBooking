@@ -1,0 +1,21 @@
+﻿
+> event-ticket-booking-frontend@1.0.0 test
+> vitest run
+
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/gudde/desktop projects/TicketBooking/frontend[39m
+
+ [32m✓[39m src/test/bookings_and_admin.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 565[2mms[22m[39m
+   [33m[2m✓[22m[39m Bookings, Protected Routes, and Admin Access[2m > [22mrequires confirmation before cancelling a booking on MyBookingsPage [33m395[2mms[22m[39m
+ [32m✓[39m src/test/auth.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 786[2mms[22m[39m
+   [33m[2m✓[22m[39m Authentication Forms[2m > [22mvalidates login form inputs before submitting [33m304[2mms[22m[39m
+   [33m[2m✓[22m[39m Authentication Forms[2m > [22mvalidates registration form inputs [33m480[2mms[22m[39m
+ [32m✓[39m src/test/events.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 997[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsPage[2m > [22mrenders events and disables booking for sold-out and past events [33m396[2mms[22m[39m
+   [33m[2m✓[22m[39m EventsPage[2m > [22mtriggers search with filters and opens booking modal with live total [33m599[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 19:02:46
+[2m   Duration [22m 11.63s[2m (transform 883ms, setup 1.92s, collect 4.66s, tests 2.35s, environment 19.48s, prepare 3.06s)[22m
+
