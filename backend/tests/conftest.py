@@ -62,3 +62,41 @@ def client() -> Generator[TestClient, None, None]:
     with TestClient(fastapi_app) as test_client:
         yield test_client
     fastapi_app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def user_token(client: TestClient) -> str:
+    resp = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Regular User",
+            "email": "user@example.com",
+            "password": "UserPass!123",
+        },
+    )
+    assert resp.status_code == 201
+    return resp.json()["access_token"]
+
+
+@pytest.fixture
+def user_headers(user_token: str) -> dict[str, str]:
+    return {"Authorization": f"Bearer {user_token}"}
+
+
+@pytest.fixture
+def admin_headers(client: TestClient, db_session: Session) -> dict[str, str]:
+    from scripts.seed_admin import seed_admin_user
+
+    seed_admin_user(
+        db_session,
+        name="Test Admin",
+        email="admin@example.com",
+        password="AdminPass!123",
+    )
+    resp = client.post(
+        "/api/auth/login",
+        json={"email": "admin@example.com", "password": "AdminPass!123"},
+    )
+    assert resp.status_code == 200
+    token = resp.json()["access_token"]
+    return {"Authorization": f"Bearer {token}"}
