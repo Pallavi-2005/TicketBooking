@@ -1,5 +1,6 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -24,7 +25,7 @@ class EventRepository:
         )
 
     def list_upcoming(self) -> list[Event]:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         stmt = (
             select(Event)
             .where(Event.is_deleted.is_(False), Event.event_date > now)
@@ -55,7 +56,7 @@ class EventRepository:
         stmt = select(Event).where(Event.is_deleted.is_(False))
 
         if not include_past:
-            stmt = stmt.where(Event.event_date > datetime.now(timezone.utc))
+            stmt = stmt.where(Event.event_date > datetime.now(UTC))
         if name:
             stmt = stmt.where(Event.name.ilike(f"%{name.strip()}%"))
         if venue:

@@ -18,7 +18,9 @@ def seed_admin_user(
 ) -> User:
     """Create the initial administrator user if it does not already exist."""
     if not email or not password:
-        raise ValueError("ADMIN_EMAIL and ADMIN_PASSWORD must be provided via environment variables.")
+        raise ValueError(
+            "ADMIN_EMAIL and ADMIN_PASSWORD must be provided via environment variables."
+        )
 
     repo = UserRepository(db)
     existing = repo.get_by_email(email)

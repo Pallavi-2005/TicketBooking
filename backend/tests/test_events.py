@@ -1,13 +1,14 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+
 from fastapi.testclient import TestClient
 
 
 def _future_iso(days: int = 10) -> str:
-    return (datetime.now(timezone.utc) + timedelta(days=days)).isoformat()
+    return (datetime.now(UTC) + timedelta(days=days)).isoformat()
 
 
 def _past_iso(days: int = 2) -> str:
-    return (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    return (datetime.now(UTC) - timedelta(days=days)).isoformat()
 
 
 def test_create_event_as_admin_succeeds(
@@ -174,8 +175,8 @@ def test_search_events_with_all_filters(
     assert by_price.status_code == 200
     assert [e["event_code"] for e in by_price.json()] == ["SRCH-01"]
 
-    start_date = (datetime.now(timezone.utc) + timedelta(days=15)).isoformat()
-    end_date = (datetime.now(timezone.utc) + timedelta(days=25)).isoformat()
+    start_date = (datetime.now(UTC) + timedelta(days=15)).isoformat()
+    end_date = (datetime.now(UTC) + timedelta(days=25)).isoformat()
     by_date = client.get(
         "/api/events/search",
         params={"start_date": start_date, "end_date": end_date},

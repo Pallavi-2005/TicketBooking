@@ -1,5 +1,6 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
+
 from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
@@ -31,9 +32,9 @@ class BookingService:
                     status_code=status.HTTP_404_NOT_FOUND, detail="Event not found"
                 )
 
-            now = datetime.now(timezone.utc)
+            now = datetime.now(UTC)
             event_date = (
-                event.event_date.replace(tzinfo=timezone.utc)
+                event.event_date.replace(tzinfo=UTC)
                 if event.event_date.tzinfo is None
                 else event.event_date
             )
@@ -110,9 +111,9 @@ class BookingService:
                     status_code=status.HTTP_404_NOT_FOUND, detail="Event not found"
                 )
 
-            now = datetime.now(timezone.utc)
+            now = datetime.now(UTC)
             event_date = (
-                event.event_date.replace(tzinfo=timezone.utc)
+                event.event_date.replace(tzinfo=UTC)
                 if event.event_date.tzinfo is None
                 else event.event_date
             )

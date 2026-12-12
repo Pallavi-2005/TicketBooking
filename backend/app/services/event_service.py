@@ -1,5 +1,6 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
+
 from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -37,12 +38,12 @@ class EventService:
         )
         try:
             return self.repo.create(event)
-        except IntegrityError:
+        except IntegrityError as err:
             self.db.rollback()
             raise HTTPException(
                 status_code=status.HTTP_409_CONFLICT,
                 detail=f"Event code '{payload.event_code}' already exists",
-            )
+            ) from err
 
     def list_upcoming_events(self) -> list[Event]:
         return self.repo.list_upcoming()
@@ -62,9 +63,9 @@ class EventService:
         max_price: Decimal | None = None,
     ) -> list[Event]:
         if start_date and start_date.tzinfo is None:
-            start_date = start_date.replace(tzinfo=timezone.utc)
+            start_date = start_date.replace(tzinfo=UTC)
         if end_date and end_date.tzinfo is None:
-            end_date = end_date.replace(tzinfo=timezone.utc)
+            end_date = end_date.replace(tzinfo=UTC)
         if min_price is not None and max_price is not None and min_price > max_price:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,

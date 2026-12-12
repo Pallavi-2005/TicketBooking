@@ -1,6 +1,6 @@
+import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-import jwt
 from sqlalchemy.orm import Session
 
 from app.core.security import decode_access_token
@@ -29,12 +29,12 @@ def get_current_user(
         if not user_id_str:
             raise ValueError("Missing subject")
         user_id = int(user_id_str)
-    except (jwt.PyJWTError, ValueError):
+    except (jwt.PyJWTError, ValueError) as err:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token",
             headers={"WWW-Authenticate": "Bearer"},
-        )
+        ) from err
 
     user = UserRepository(db).get_by_id(user_id)
     if user is None:
