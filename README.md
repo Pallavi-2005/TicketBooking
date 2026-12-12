@@ -231,16 +231,52 @@ See [test-reports/TEST_REPORT.md](./test-reports/TEST_REPORT.md) for the full re
 
 ## My AI Usage
 
-- **AI Tools Used**: **Antigravity (Google DeepMind / Gemini)** was used as an autonomous coding and engineering pair throughout this project.
-- **How AI Assisted**:
-  - **Architecture & Database Design**: Structured the layered FastAPI + SQLAlchemy 2.x + Alembic setup, decimal monetary types, UTC timestamp handling, and `ON DELETE RESTRICT` + soft-delete referential integrity.
-  - **TDD (Red-Green-Refactor)**: Generated Red-phase test suites (`test_auth.py`, `test_events.py`, `test_bookings.py`, and Vitest UI tests) prior to implementing each module, then implemented the minimum clean code to turn tests green and refactored with `ruff` and `eslint`.
-  - **Debugging**: Diagnosed two real environmental/ORM issues during execution: (1) SQLAlchemy 2.x autobegin transaction conflicts when `get_current_user` queried the session before `with self.db.begin():` in `add_seats` and `book_tickets`, resolved by managing explicit `commit()`/`rollback()` with `with_for_update()`; and (2) local Windows DNS resolution failure for the Neon endpoint, resolved via `hostaddr` in `backend/.env` while keeping TLS SNI intact.
-  - **Documentation & Verification**: Generated `README.md`, `test-reports/TEST_REPORT.md`, and automated headless Chrome Playwright walkthroughs to capture live screenshots.
-- **Manual Review & Verification**:
-  - Manually supplied and verified Neon PostgreSQL authentication and inspected generated schemas, test outputs, Ruff/ESLint checks, and live UI screenshots (catching and re-capturing two screenshots that had initially fired during loading skeletons).
-- **Reflection on Workflow**:
-  - AI significantly accelerated boilerplate setup, multi-layer test authoring, and iterative debugging while strict Red-Green-Refactor discipline ensured every business rule and concurrency edge case was verified against real PostgreSQL rather than mocks.
+**AI Tool Used:** Google Antigravity (powered by Gemini) was used as an AI-assisted coding and engineering partner throughout the project.
+
+### How AI Assisted
+
+**1. Architecture & Database Design**
+
+I took the lead in defining the application's overall architecture, backend structure, database requirements, and key technical decisions. I established the layered FastAPI architecture using SQLAlchemy 2.x and Alembic, along with PostgreSQL as the database.
+
+I defined important data-handling and integrity requirements, including decimal-based monetary fields, UTC timestamp handling, `ON DELETE RESTRICT`, and soft-delete strategies. Antigravity assisted in translating these architectural decisions into implementation and handling repetitive setup and boilerplate code.
+
+**2. Test-Driven Development (TDD)**
+
+I followed a Red-Green-Refactor development approach throughout the project. I defined the expected application behavior and business rules, while using AI to accelerate the generation of initial test suites for authentication, events, bookings, and frontend components.
+
+I used the generated test failures to guide implementation, reviewed the test scenarios, validated edge cases, and iteratively refined the implementation until the tests passed. Ruff and ESLint were used to maintain code quality.
+
+**3. Implementation & Debugging**
+
+I drove the implementation by breaking down requirements into individual modules, defining expected behavior, and reviewing the generated code against the application's requirements.
+
+AI assisted with repetitive implementation tasks, boilerplate generation, and investigating technical issues. Two notable issues encountered during development were:
+
+- **SQLAlchemy transaction management:** Encountered transaction conflicts caused by SQLAlchemy 2.x autobegin behavior when authentication queries accessed the database session before explicit transaction handling. Investigated the issue and implemented explicit commit/rollback management with row-level locking using `with_for_update()` in seat management and ticket booking operations.
+- **Neon PostgreSQL connectivity:** Encountered a Windows DNS resolution issue with the Neon PostgreSQL endpoint. Investigated the connectivity problem and resolved it using `hostaddr` configuration while preserving TLS SNI for secure connections.
+
+I reviewed the proposed fixes and verified their behavior against the actual PostgreSQL environment.
+
+**4. Documentation & Verification**
+
+AI assisted in preparing the README, test reports, and Playwright-based browser automation for validating application workflows.
+
+I manually configured and verified Neon PostgreSQL authentication, inspected the generated database schemas, reviewed test outputs, checked Ruff/ESLint results, and validated the application's UI through live browser testing.
+
+I also identified screenshots captured during loading states and re-ran the walkthroughs to ensure the final screenshots represented fully loaded application screens.
+
+### Manual Review & Verification
+
+Throughout development, I remained involved in the engineering process rather than treating AI-generated output as a finished solution. I reviewed architectural decisions, validated business requirements, inspected generated implementations, investigated failures, and verified the final application against a real PostgreSQL database rather than relying exclusively on mocks.
+
+### Reflection on AI-Assisted Development
+
+I used AI as a productivity multiplier rather than relying on it to independently build the entire application. My primary focus was on understanding the requirements, defining the architecture, making technical decisions, designing the database and business rules, reviewing implementations, and validating correctness.
+
+Antigravity significantly reduced the time spent on repetitive coding, boilerplate setup, initial test generation, and documentation, allowing me to focus more on the core engineering aspects of the project.
+
+The experience helped me understand how to integrate autonomous AI coding tools into a structured software development workflow while retaining responsibility for the system's design, correctness, and final quality.
 
 ---
 
