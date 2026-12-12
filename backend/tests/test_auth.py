@@ -102,11 +102,11 @@ def test_login_success_and_invalid_credentials(client: TestClient) -> None:
 
 
 def test_missing_or_invalid_jwt_rejected(client: TestClient) -> None:
-    missing = client.get("/api/events")
+    missing = client.get("/api/auth/me")
     assert missing.status_code == 401
 
     invalid = client.get(
-        "/api/events",
+        "/api/auth/me",
         headers={"Authorization": "Bearer not.a.valid.jwt"},
     )
     assert invalid.status_code == 401
